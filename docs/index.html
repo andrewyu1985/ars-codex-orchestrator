@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARS Codex Orchestrator — Инструкция</title>
+<style>
+  :root {
+    --amber: #f59e0b;
+    --amber-light: #fef3c7;
+    --amber-dark: #d97706;
+    --amber-50: #fffbeb;
+    --stone-50: #fafaf9;
+    --stone-100: #f5f5f4;
+    --stone-200: #e7e5e4;
+    --stone-300: #d6d3d1;
+    --stone-600: #57534e;
+    --stone-700: #44403c;
+    --stone-800: #292524;
+    --stone-900: #1c1917;
+    --green-500: #22c55e;
+    --green-100: #dcfce7;
+    --blue-500: #3b82f6;
+    --blue-100: #dbeafe;
+    --purple-500: #a855f7;
+    --purple-100: #f3e8ff;
+    --red-100: #fee2e2;
+    --red-500: #ef4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--stone-50);
+    color: var(--stone-800);
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef9ee 40%, #fdf6e3 100%);
+    border-bottom: 1px solid var(--stone-200);
+    padding: 72px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--amber-light);
+    border: 1px solid #fcd34d;
+    color: var(--amber-dark);
+    font-size: 12px; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 20px; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: var(--stone-900);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--amber); }
+  .hero p {
+    font-size: 1.2rem;
+    color: var(--stone-600);
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .num {
+    font-size: 2rem; font-weight: 800;
+    color: var(--amber-dark);
+    display: block;
+  }
+  .hero-stat .label {
+    font-size: 0.8rem; color: var(--stone-600);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+  .section + .section {
+    border-top: 1px solid var(--stone-200);
+  }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--amber-dark);
+    margin-bottom: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 20px; height: 2px;
+    background: var(--amber);
+  }
+
+  h2 {
+    font-size: 1.9rem; font-weight: 800;
+    color: var(--stone-900);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .section-desc {
+    color: var(--stone-600);
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+
+  /* ── STEPS ── */
+  .steps {
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 0 24px;
+    position: relative;
+  }
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 23px; top: 48px; bottom: -8px;
+    width: 2px;
+    background: var(--stone-200);
+    z-index: 0;
+  }
+  .step-num {
+    width: 48px; height: 48px;
+    background: var(--amber);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.1rem;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+    box-shadow: 0 4px 12px rgba(245,158,11,0.3);
+  }
+  .step-body {
+    padding-bottom: 40px;
+  }
+  .step-body h3 {
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--stone-900);
+    margin-bottom: 8px;
+    padding-top: 10px;
+  }
+  .step-body p {
+    color: var(--stone-600);
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+  }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: #fafaf9;
+    border: 1px solid var(--stone-200);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+    font-size: 0.88rem;
+  }
+  .code-header {
+    background: var(--stone-100);
+    border-bottom: 1px solid var(--stone-200);
+    padding: 8px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .code-header .lang {
+    font-size: 11px; font-weight: 600;
+    color: var(--stone-600); letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .code-header .dots {
+    display: flex; gap: 6px;
+  }
+  .code-header .dots span {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .dot-red { background: #fca5a5; }
+  .dot-yellow { background: #fcd34d; }
+  .dot-green { background: #86efac; }
+  .code-body {
+    padding: 16px;
+    overflow-x: auto;
+  }
+  pre {
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+    white-space: pre;
+    line-height: 1.7;
+    color: var(--stone-800);
+  }
+  .cm { color: #9ca3af; } /* comment */
+  .kw { color: #d97706; font-weight: 600; } /* keyword */
+  .st { color: #059669; } /* string */
+  .fl { color: #7c3aed; } /* flag */
+  .cmd { color: #1d4ed8; } /* command */
+
+  /* ── PIPELINE DIAGRAM ── */
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 32px 0;
+  }
+  .pipe-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .pipe-label {
+    text-align: right;
+    font-size: 0.78rem; font-weight: 700;
+    color: var(--stone-600);
+    text-transform: uppercase; letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+  .pipe-label small {
+    display: block;
+    font-weight: 400; text-transform: none;
+    color: var(--stone-400, #a8a29e);
+    letter-spacing: 0;
+  }
+  .pipe-track {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .pipe-agent {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.72rem; font-weight: 600;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .pipe-arrow {
+    color: var(--stone-300);
+    font-size: 1rem;
+  }
+  .pipe-par {
+    display: flex; gap: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .pipe-par-label {
+    font-size: 0.65rem; font-weight: 700;
+    color: var(--amber-dark);
+    text-transform: uppercase;
+    background: var(--amber-light);
+    padding: 2px 6px; border-radius: 4px;
+    margin-right: 4px;
+  }
+
+  .color-amber .pipe-agent  { background: #fef3c7; color: #92400e; }
+  .color-blue .pipe-agent   { background: #dbeafe; color: #1e40af; }
+  .color-green .pipe-agent  { background: #dcfce7; color: #166534; }
+  .color-purple .pipe-agent { background: #f3e8ff; color: #6b21a8; }
+  .color-rose .pipe-agent   { background: #ffe4e6; color: #9f1239; }
+  .color-teal .pipe-agent   { background: #ccfbf1; color: #134e4a; }
+  .color-stone .pipe-agent  { background: var(--stone-100); color: var(--stone-700); }
+
+  .pipe-connector {
+    height: 20px;
+    border-left: 2px dashed var(--stone-200);
+    margin-left: 160px;
+    padding-left: 20px;
+    display: flex; align-items: center;
+    color: var(--stone-400);
+    font-size: 0.7rem;
+  }
+
+  /* ── FLAGS TABLE ── */
+  .flags-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .flag-card {
+    background: white;
+    border: 1px solid var(--stone-200);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex; gap: 14px;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+  .flag-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+  .flag-icon {
+    width: 36px; height: 36px;
+    background: var(--amber-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .flag-card h4 {
+    font-size: 0.9rem; font-weight: 700;
+    color: var(--stone-900);
+    margin-bottom: 4px;
+    font-family: 'SF Mono', Consolas, monospace;
+  }
+  .flag-card p {
+    font-size: 0.82rem; color: var(--stone-600);
+    line-height: 1.4;
+  }
+
+  /* ── OUTPUT TREE ── */
+  .tree {
+    background: white;
+    border: 1px solid var(--stone-200);
+    border-radius: 14px;
+    padding: 24px;
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 2;
+  }
+  .tree-root { color: var(--stone-900); font-weight: 700; font-size: 0.9rem; }
+  .tree-dir { color: var(--amber-dark); font-weight: 600; }
+  .tree-file { color: var(--stone-600); }
+  .tree-note {
+    color: #9ca3af;
+    font-style: italic;
+    font-family: -apple-system, sans-serif;
+    font-size: 0.78rem;
+  }
+  .tree-highlight { color: var(--green-500); font-weight: 700; }
+  .tree-line { display: flex; gap: 10px; }
+
+  /* ── NOTICE BOXES ── */
+  .notice {
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex; gap: 12px;
+    align-items: flex-start;
+    margin: 16px 0;
+  }
+  .notice-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .notice-body h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+  .notice-body p  { font-size: 0.85rem; line-height: 1.5; }
+  .notice-amber {
+    background: var(--amber-50);
+    border: 1px solid #fcd34d;
+  }
+  .notice-amber .notice-body h4 { color: #92400e; }
+  .notice-amber .notice-body p  { color: #78350f; }
+  .notice-green {
+    background: var(--green-100);
+    border: 1px solid #86efac;
+  }
+  .notice-green .notice-body h4 { color: #14532d; }
+  .notice-green .notice-body p  { color: #166534; }
+  .notice-blue {
+    background: var(--blue-100);
+    border: 1px solid #93c5fd;
+  }
+  .notice-blue .notice-body h4 { color: #1e3a8a; }
+  .notice-blue .notice-body p  { color: #1e40af; }
+
+  /* ── SCENARIOS ── */
+  .scenarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .scenario {
+    background: white;
+    border: 1px solid var(--stone-200);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .scenario:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .scenario-head {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--stone-100);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .scenario-head .ico {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    background: var(--amber-light);
+    flex-shrink: 0;
+  }
+  .scenario-head h3 {
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--stone-900);
+  }
+  .scenario-head p {
+    font-size: 0.78rem; color: var(--stone-600);
+  }
+  .scenario .code-block {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+  }
+  .scenario .code-block .code-header {
+    background: var(--stone-50);
+  }
+
+  /* ── ENV TABLE ── */
+  .env-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 0.88rem;
+  }
+  .env-table th {
+    text-align: left;
+    background: var(--stone-100);
+    padding: 10px 16px;
+    font-weight: 700;
+    color: var(--stone-700);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .env-table th:first-child { border-radius: 8px 0 0 8px; }
+  .env-table th:last-child  { border-radius: 0 8px 8px 0; }
+  .env-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--stone-100);
+    vertical-align: top;
+  }
+  .env-table td code {
+    background: var(--stone-100);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 0.82rem;
+    color: var(--amber-dark);
+  }
+  .env-table tr:last-child td { border-bottom: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--stone-100);
+    border-top: 1px solid var(--stone-200);
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--stone-600);
+    font-size: 0.85rem;
+  }
+  footer a {
+    color: var(--amber-dark);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── NAV ── */
+  nav {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--stone-200);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-weight: 800; font-size: 1rem;
+    color: var(--stone-900);
+    letter-spacing: -0.01em;
+  }
+  .nav-logo span { color: var(--amber); }
+  .nav-links {
+    display: flex; gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--stone-600);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--amber-dark); }
+  .nav-btn {
+    background: var(--amber);
+    color: white !important;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+    transition: background 0.15s !important;
+  }
+  .nav-btn:hover { background: var(--amber-dark) !important; }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 24px; }
+    .pipe-row { grid-template-columns: 100px 1fr; }
+    .pipe-label { font-size: 0.68rem; }
+    .pipe-connector { margin-left: 100px; }
+  }
+
+  /* ── MISC ── */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px; border-radius: 5px;
+    font-size: 0.72rem; font-weight: 600;
+    background: var(--amber-light); color: var(--amber-dark);
+  }
+  .tag.green  { background: var(--green-100); color: #166534; }
+  .tag.blue   { background: var(--blue-100); color: #1e40af; }
+  .tag.purple { background: var(--purple-100); color: #6b21a8; }
+
+  inline-code, code {
+    background: var(--stone-100);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 0.85em;
+    color: var(--amber-dark);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+
+  .card {
+    background: white;
+    border: 1px solid var(--stone-200);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .card h3 {
+    font-size: 1rem; font-weight: 700;
+    color: var(--stone-900); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  hr.soft {
+    border: none;
+    border-top: 1px solid var(--stone-100);
+    margin: 24px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">ARS <span>Codex</span> Orchestrator</div>
+    <ul class="nav-links">
+      <li><a href="#install">Установка</a></li>
+      <li><a href="#pipeline">Пайплайн</a></li>
+      <li><a href="#usage">Использование</a></li>
+      <li><a href="#output">Результаты</a></li>
+      <li><a href="https://github.com/andrewyu1985/ars-codex-orchestrator" class="nav-btn" target="_blank">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">&#9733; Академический исследовательский пайплайн</div>
+  <h1>ARS <span>Codex</span> Orchestrator</h1>
+  <p>Полный 10-стадийный мультиагентный пайплайн для Codex CLI — от темы до готовой научной статьи с рецензиями и правками</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">38</span><span class="label">агентов</span></div>
+    <div class="hero-stat"><span class="num">10</span><span class="label">стадий</span></div>
+    <div class="hero-stat"><span class="num">~60</span><span class="label">минут</span></div>
+    <div class="hero-stat"><span class="num">LaTeX</span><span class="label">на выходе</span></div>
+  </div>
+</div>
+
+<!-- INSTALL -->
+<section class="section" id="install">
+  <div class="container">
+    <div class="section-label">Шаг за шагом</div>
+    <h2>Установка с нуля</h2>
+    <p class="section-desc">Четыре шага — и пайплайн готов к запуску на любом компьютере</p>
+
+    <div class="steps">
+
+      <!-- Step 1 -->
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Установить Node.js</h3>
+          <p>Codex CLI работает на Node.js. Скачайте LTS-версию с официального сайта и установите.</p>
+          <div class="two-col">
+            <div class="notice notice-blue">
+              <div class="notice-icon">&#8594;</div>
+              <div class="notice-body">
+                <h4>Скачать Node.js</h4>
+                <p>Перейдите на <strong>nodejs.org</strong> и установите версию LTS (рекомендуется 20+)</p>
+              </div>
+            </div>
+            <div class="notice notice-green">
+              <div class="notice-icon">&#10003;</div>
+              <div class="notice-body">
+                <h4>Проверить установку</h4>
+                <p>В терминале выполните <code>node --version</code> — должно вывести версию, например <code>v20.11.0</code></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Установить Codex CLI и войти в аккаунт</h3>
+          <p>Codex CLI — это официальный CLI от OpenAI. Устанавливается одной командой.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <div class="lang">Terminal</div>
+            </div>
+            <div class="code-body"><pre><span class="cm"># Установить Codex CLI глобально</span>
+<span class="cmd">npm install -g @openai/codex</span>
+
+<span class="cm"># Войти в аккаунт (ChatGPT или OpenAI)</span>
+<span class="cmd">codex login</span></pre></div>
+          </div>
+          <div class="notice notice-amber">
+            <div class="notice-icon">&#9888;</div>
+            <div class="notice-body">
+              <h4>Нужен аккаунт ChatGPT Plus или OpenAI</h4>
+              <p>После <code>codex login</code> откроется браузер для авторизации. Достаточно обычного ChatGPT Plus — отдельный API-ключ не нужен.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Установить Python 3.10+</h3>
+          <p>Оркестратор написан на Python. Нужна версия 3.10 или выше.</p>
+          <div class="two-col">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+                <div class="lang">Windows</div>
+              </div>
+              <div class="code-body"><pre><span class="cm"># Скачать с python.org</span>
+<span class="cm"># или через winget:</span>
+<span class="cmd">winget install Python.Python.3.12</span></pre></div>
+            </div>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+                <div class="lang">macOS / Linux</div>
+              </div>
+              <div class="code-body"><pre><span class="cm"># macOS (Homebrew)</span>
+<span class="cmd">brew install python@3.12</span>
+
+<span class="cm"># Ubuntu/Debian</span>
+<span class="cmd">sudo apt install python3 python3-pip</span></pre></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Клонировать репозиторий и запустить установщик</h3>
+          <p>Установщик сам скачает ARS-скилл, установит зависимости и проверит всё окружение.</p>
+          <div class="two-col">
+            <div class="code-block">
+              <div class="code-header">
+                <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+                <div class="lang">Windows (PowerShell)</div>
+              </div>
+              <div class="code-body"><pre><span class="cmd">git clone https://github.com/andrewyu1985/ars-codex-orchestrator</span>
+<span class="cmd">cd ars-codex-orchestrator</span>
+<span class="cmd">.\install.ps1</span></pre></div>
+            </div>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+                <div class="lang">macOS / Linux</div>
+              </div>
+              <div class="code-body"><pre><span class="cmd">git clone https://github.com/andrewyu1985/ars-codex-orchestrator</span>
+<span class="cmd">cd ars-codex-orchestrator</span>
+<span class="cmd">chmod +x install.sh &amp;&amp; ./install.sh</span></pre></div>
+            </div>
+          </div>
+          <div class="notice notice-green">
+            <div class="notice-icon">&#10003;</div>
+            <div class="notice-body">
+              <h4>Установка завершена!</h4>
+              <p>Если все пункты установщика прошли с зелёными галочками — можно запускать первый пайплайн.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /steps -->
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="section" id="pipeline">
+  <div class="container">
+    <div class="section-label">Архитектура</div>
+    <h2>Как работает пайплайн</h2>
+    <p class="section-desc">38 агентов в 10 стадиях. Параллельные агенты работают одновременно — это ускоряет пайплайн в 3–5 раз.</p>
+
+    <div class="pipeline">
+
+      <div class="pipe-row color-amber">
+        <div class="pipe-label">Stage 1<small>Deep Research</small></div>
+        <div class="pipe-track">
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9654; seq</span>
+            <span class="pipe-agent">research_question</span>
+          </div>
+          <span class="pipe-arrow">&#8594;</span>
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9646;&#9646; par</span>
+            <span class="pipe-agent">bibliography</span>
+            <span class="pipe-agent">source_verification</span>
+          </div>
+          <span class="pipe-arrow">&#8594;</span>
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9646;&#9646; par</span>
+            <span class="pipe-agent">synthesis</span>
+            <span class="pipe-agent">meta_analysis</span>
+            <span class="pipe-agent">risk_of_bias</span>
+            <span class="pipe-agent">timeline</span>
+          </div>
+          <span class="pipe-arrow">&#8594;</span>
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9654; seq</span>
+            <span class="pipe-agent">report_compiler</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipe-connector">13 агентов &nbsp;|&nbsp; ~20–30 мин</div>
+
+      <div class="pipe-row color-blue">
+        <div class="pipe-label">Stage 2<small>Write Paper</small></div>
+        <div class="pipe-track">
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9654; seq</span>
+            <span class="pipe-agent">intake</span>
+            <span class="pipe-agent">lit_strategist</span>
+            <span class="pipe-agent">structure_architect</span>
+          </div>
+          <span class="pipe-arrow">&#8594;</span>
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9646;&#9646; par</span>
+            <span class="pipe-agent">argument_builder</span>
+            <span class="pipe-agent">visualization</span>
+          </div>
+          <span class="pipe-arrow">&#8594;</span>
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9654; seq</span>
+            <span class="pipe-agent">draft_writer</span>
+          </div>
+          <span class="pipe-arrow">&#8594;</span>
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9646;&#9646; par</span>
+            <span class="pipe-agent">citation_compliance</span>
+            <span class="pipe-agent">abstract_bilingual</span>
+          </div>
+          <span class="pipe-arrow">&#8594;</span>
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9654; seq</span>
+            <span class="pipe-agent">peer_reviewer</span>
+            <span class="pipe-agent">formatter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipe-connector">12 агентов &nbsp;|&nbsp; ~15–20 мин</div>
+
+      <div class="pipe-row color-rose">
+        <div class="pipe-label">Stage 2.5<small>Integrity Gate</small></div>
+        <div class="pipe-track">
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9646;&#9646; par</span>
+            <span class="pipe-agent">integrity_verification</span>
+            <span class="pipe-agent">compliance_agent</span>
+          </div>
+          <span style="margin-left:8px; font-size:0.75rem; color:#9f1239; font-weight:600;">&#8592; обязательный шлюз</span>
+        </div>
+      </div>
+
+      <div class="pipe-connector">2 агента</div>
+
+      <div class="pipe-row color-purple">
+        <div class="pipe-label">Stage 3<small>Peer Review</small></div>
+        <div class="pipe-track">
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9654; seq</span>
+            <span class="pipe-agent">field_analyst</span>
+          </div>
+          <span class="pipe-arrow">&#8594;</span>
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9646;&#9646; par</span>
+            <span class="pipe-agent">eic_agent</span>
+            <span class="pipe-agent">methodology_reviewer</span>
+            <span class="pipe-agent">domain_reviewer</span>
+            <span class="pipe-agent">perspective_reviewer</span>
+            <span class="pipe-agent">devils_advocate</span>
+          </div>
+          <span class="pipe-arrow">&#8594;</span>
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9654; seq</span>
+            <span class="pipe-agent">editorial_synthesizer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipe-connector">7 агентов</div>
+
+      <div class="pipe-row color-green">
+        <div class="pipe-label">Stage 4<small>Revision</small></div>
+        <div class="pipe-track">
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9654; seq</span>
+            <span class="pipe-agent">revision_coach</span>
+            <span class="pipe-agent">draft_writer</span>
+            <span class="pipe-agent">response_to_reviewers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipe-connector">3 агента + Re-review (4 агента) + опциональная 2-я правка</div>
+
+      <div class="pipe-row color-rose">
+        <div class="pipe-label">Stage 4.5<small>Final Gate</small></div>
+        <div class="pipe-track">
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9646;&#9646; par</span>
+            <span class="pipe-agent">integrity_verification</span>
+            <span class="pipe-agent">compliance_agent</span>
+          </div>
+          <span style="margin-left:8px; font-size:0.75rem; color:#9f1239; font-weight:600;">&#8592; финальный шлюз</span>
+        </div>
+      </div>
+
+      <div class="pipe-connector">2 агента</div>
+
+      <div class="pipe-row color-teal">
+        <div class="pipe-label">Stage 5–6<small>Finalize</small></div>
+        <div class="pipe-track">
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9654; seq</span>
+            <span class="pipe-agent">formatter</span>
+          </div>
+          <span class="pipe-arrow">&#8594;</span>
+          <div class="pipe-par">
+            <span class="pipe-par-label">&#9646;&#9646; par</span>
+            <span class="pipe-agent">collaboration_depth</span>
+            <span class="pipe-agent">pipeline_orchestrator</span>
+          </div>
+          <span style="margin-left:8px; font-size:0.75rem; color:#134e4a; font-weight:700;">&#8594; final_manuscript.md + .tex</span>
+        </div>
+      </div>
+
+    </div><!-- /pipeline -->
+  </div>
+</section>
+
+<!-- USAGE -->
+<section class="section" id="usage">
+  <div class="container">
+    <div class="section-label">Команды</div>
+    <h2>Как запускать</h2>
+    <p class="section-desc">Основной инструмент — <code>ars.py</code>. Все сценарии запускаются одной командой.</p>
+
+    <!-- First run -->
+    <div class="card" style="margin-bottom:24px; border-color: #fcd34d;">
+      <h3>&#9654; Первый запуск</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+          <div class="lang">Terminal</div>
+        </div>
+        <div class="code-body"><pre><span class="kw">python</span> ars.py <span class="st">"Ваша тема исследования"</span>
+
+<span class="cm"># Пример:</span>
+<span class="kw">python</span> ars.py <span class="st">"Impact of social media on adolescent mental health"</span></pre></div>
+      </div>
+      <p style="font-size:0.85rem; color:var(--stone-600); margin-top:8px;">Оркестратор создаст папку <code>ars-run-&lt;тема&gt;-&lt;дата&gt;/</code> и запустит все 10 стадий. После каждой стадии будет пауза для подтверждения.</p>
+    </div>
+
+    <!-- Scenarios -->
+    <div class="scenarios">
+
+      <div class="scenario">
+        <div class="scenario-head">
+          <div class="ico">&#9654;&#9654;</div>
+          <div>
+            <h3>Полностью автоматический</h3>
+            <p>Без пауз, без подтверждений</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><div class="lang">Terminal</div></div>
+          <div class="code-body"><pre><span class="kw">python</span> ars.py <span class="st">"Ваша тема"</span> <span class="fl">--auto</span></pre></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-head">
+          <div class="ico">&#9998;</div>
+          <div>
+            <h3>Только написать статью</h3>
+            <p>Пропустить Stage 1 (исследование)</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><div class="lang">Terminal</div></div>
+          <div class="code-body"><pre><span class="kw">python</span> ars.py <span class="st">"Тема"</span> <span class="fl">--entry 2</span> <span class="fl">--auto</span></pre></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-head">
+          <div class="ico">&#128196;</div>
+          <div>
+            <h3>Только рецензировать</h3>
+            <p>Статья уже написана — запустить с Stage 3</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><div class="lang">Terminal</div></div>
+          <div class="code-body"><pre><span class="kw">python</span> ars.py <span class="st">"Тема"</span> <span class="fl">--entry 3</span> <span class="fl">--auto</span></pre></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-head">
+          <div class="ico">&#128193;</div>
+          <div>
+            <h3>Задать папку результатов</h3>
+            <p>Сохранить в конкретное место</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><div class="lang">Terminal</div></div>
+          <div class="code-body"><pre><span class="kw">python</span> ars.py <span class="st">"Тема"</span> <span class="fl">--auto</span> <span class="fl">--work-dir</span> ./my-paper</pre></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-head">
+          <div class="ico">&#8635;</div>
+          <div>
+            <h3>Возобновить прерванный</h3>
+            <p>Продолжить с того места, где остановился</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><div class="lang">Terminal</div></div>
+          <div class="code-body"><pre><span class="kw">python</span> ars.py <span class="fl">--resume</span> ./ars-run-my-topic/</pre></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-head">
+          <div class="ico">&#128202;</div>
+          <div>
+            <h3>Статус прошлого запуска</h3>
+            <p>Посмотреть что завершено</p>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><div class="lang">Terminal</div></div>
+          <div class="code-body"><pre><span class="kw">python</span> ars.py <span class="fl">--status</span> ./ars-run-my-topic/</pre></div>
+        </div>
+      </div>
+
+    </div><!-- /scenarios -->
+
+    <!-- All flags -->
+    <h3 style="margin-top:48px; margin-bottom:16px; font-size:1.2rem; color:var(--stone-900);">Все флаги</h3>
+    <div class="flags-grid">
+      <div class="flag-card">
+        <div class="flag-icon">&#9654;&#9654;</div>
+        <div>
+          <h4>--auto / -y</h4>
+          <p>Пропустить все паузы и подтверждения между стадиями</p>
+        </div>
+      </div>
+      <div class="flag-card">
+        <div class="flag-icon">&#128263;</div>
+        <div>
+          <h4>--quiet / -q</h4>
+          <p>Не показывать прогресс по каждому агенту (только итоги стадий)</p>
+        </div>
+      </div>
+      <div class="flag-card">
+        <div class="flag-icon">&#9658;</div>
+        <div>
+          <h4>--entry {1,2,3,4}</h4>
+          <p>С какой стадии начать: 1=исследование, 2=написание, 3=рецензия, 4=правка</p>
+        </div>
+      </div>
+      <div class="flag-card">
+        <div class="flag-icon">&#128193;</div>
+        <div>
+          <h4>--work-dir DIR</h4>
+          <p>Задать папку для результатов вместо автоматически сгенерированного имени</p>
+        </div>
+      </div>
+      <div class="flag-card">
+        <div class="flag-icon">&#8635;</div>
+        <div>
+          <h4>--resume DIR</h4>
+          <p>Продолжить прерванный запуск — пропускает уже завершённые стадии</p>
+        </div>
+      </div>
+      <div class="flag-card">
+        <div class="flag-icon">&#128202;</div>
+        <div>
+          <h4>--status DIR</h4>
+          <p>Показать таблицу статуса: какие стадии завершены в прошлом запуске</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Env vars -->
+    <h3 style="margin-top:40px; margin-bottom:16px; font-size:1.2rem; color:var(--stone-900);">Переменные окружения</h3>
+    <table class="env-table">
+      <thead>
+        <tr><th>Переменная</th><th>Пример</th><th>Описание</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>ARS_MODEL</code></td>
+          <td><code>ARS_MODEL=gpt-4.1</code></td>
+          <td>Форсировать конкретную модель для всех агентов. По умолчанию используется дефолтная модель Codex.</td>
+        </tr>
+        <tr>
+          <td><code>ARS_CLAIM_AUDIT</code></td>
+          <td><code>ARS_CLAIM_AUDIT=1</code></td>
+          <td>Включить дополнительную проверку достоверности утверждений на этапе 4.5</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="code-block" style="margin-top:16px;">
+      <div class="code-header">
+        <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+        <div class="lang">Пример с переменными окружения</div>
+      </div>
+      <div class="code-body"><pre><span class="cm"># Windows PowerShell</span>
+<span class="kw">$env:ARS_CLAIM_AUDIT</span> = <span class="st">"1"</span>
+<span class="kw">python</span> ars.py <span class="st">"Ваша тема"</span> <span class="fl">--auto</span>
+
+<span class="cm"># Linux / macOS</span>
+<span class="cmd">ARS_CLAIM_AUDIT=1 python ars.py "Ваша тема" --auto</span></pre></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OUTPUT -->
+<section class="section" id="output">
+  <div class="container">
+    <div class="section-label">Результаты</div>
+    <h2>Что получается на выходе</h2>
+    <p class="section-desc">После завершения пайплайна в рабочей папке ~40 файлов общим объёмом 300–400 KB</p>
+
+    <div class="two-col">
+      <div>
+        <div class="tree">
+          <div class="tree-line"><span class="tree-root">ars-run-topic-20260525/</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9474;</span>&nbsp;&nbsp;<span class="tree-file">passport.yaml</span> &nbsp;<span class="tree-note">статус стадий</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9500;&#9472;&#9472;</span> <span class="tree-dir">stage1/</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9474;</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--stone-300)">&#9500;&#9472;</span> <span class="tree-file">p1_rq.md</span> &nbsp;<span class="tree-note">исследовательские вопросы</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9474;</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--stone-300)">&#9500;&#9472;</span> <span class="tree-file">p2_bibliography.md</span> &nbsp;<span class="tree-note">~18 KB</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9474;</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--stone-300)">&#9492;&#9472;</span> <span class="tree-highlight">p6_report_final.md</span> &nbsp;<span class="tree-note">&#9733; итоговый отчёт</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9500;&#9472;&#9472;</span> <span class="tree-dir">stage2/</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9474;</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--stone-300)">&#9500;&#9472;</span> <span class="tree-file">p5_draft.md</span> &nbsp;<span class="tree-note">~70 KB, полный черновик</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9474;</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--stone-300)">&#9492;&#9472;</span> <span class="tree-file">p8_manuscript.md</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9500;&#9472;&#9472;</span> <span class="tree-dir">stage3/</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9474;</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--stone-300)">&#9500;&#9472;</span> <span class="tree-file">p1_eic.md</span> &nbsp;<span class="tree-note">главный редактор</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9474;</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--stone-300)">&#9500;&#9472;</span> <span class="tree-file">p1_methodology.md</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9474;</span>&nbsp;&nbsp;&nbsp;<span style="color:var(--stone-300)">&#9492;&#9472;</span> <span class="tree-file">p2_editorial_decision.md</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9500;&#9472;&#9472;</span> <span class="tree-dir">stage4/ &nbsp; stage4prime/</span></div>
+          <div class="tree-line"><span style="color:var(--stone-300)">&#9492;&#9472;&#9472;</span> <span class="tree-dir">stage5/</span></div>
+          <div class="tree-line">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--stone-300)">&#9500;&#9472;</span> <span class="tree-highlight">final_manuscript.md</span> &nbsp;<span class="tree-note">&#9733; ФИНАЛ</span></div>
+          <div class="tree-line">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--stone-300)">&#9492;&#9472;</span> <span class="tree-highlight">final_manuscript.tex</span> &nbsp;<span class="tree-note">&#9733; LaTeX</span></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card" style="border-color:#86efac;">
+          <h3 style="color:#166534;">&#9733; Главный результат</h3>
+          <p style="font-size:0.9rem; color:var(--stone-600); margin-bottom:12px;">Готовая научная статья в двух форматах:</p>
+          <code>stage5/final_manuscript.md</code><br><br>
+          <code>stage5/final_manuscript.tex</code>
+        </div>
+        <div class="card">
+          <h3>&#128196; Конвертировать в DOCX</h3>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><div class="lang">Terminal</div></div>
+            <div class="code-body"><pre><span class="cmd">pandoc stage5/final_manuscript.md \
+  -o paper.docx</span></pre></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>&#128202; Статус пайплайна</h3>
+          <p style="font-size:0.85rem; color:var(--stone-600); margin-bottom:10px;">Состояние каждой стадии хранится в <code>passport.yaml</code>. Просмотр:</p>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div><div class="lang">Terminal</div></div>
+            <div class="code-body"><pre><span class="kw">python</span> ars.py <span class="fl">--status</span> ./my-run/</pre></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <h3 style="margin-top:48px; margin-bottom:16px; font-size:1.2rem; color:var(--stone-900);">Важные моменты</h3>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="notice notice-green">
+        <div class="notice-icon">&#8635;</div>
+        <div class="notice-body">
+          <h4>Пайплайн возобновляем</h4>
+          <p>Если запуск прервался (Ctrl+C, закрыли терминал, пропал интернет) — данные сохранены. Запустите <code>python ars.py --resume ./папка/</code> и пайплайн продолжит с той стадии, на которой остановился.</p>
+        </div>
+      </div>
+      <div class="notice notice-blue">
+        <div class="notice-icon">&#9646;&#9646;</div>
+        <div class="notice-body">
+          <h4>Параллельные агенты — это нормально</h4>
+          <p>Во время работы в диспетчере задач будет много процессов <code>node</code> — это параллельно работающие агенты. По завершению стадии все они завершатся.</p>
+        </div>
+      </div>
+      <div class="notice notice-amber">
+        <div class="notice-icon">&#9888;</div>
+        <div class="notice-body">
+          <h4>ChatGPT-аккаунт: модель не нужно выбирать</h4>
+          <p>Если используется ChatGPT Plus (не OpenAI API), переключение моделей не поддерживается. Оркестратор автоматически использует дефолтную модель Codex — ничего настраивать не нужно, переменную <code>ARS_MODEL</code> не трогайте.</p>
+        </div>
+      </div>
+      <div class="notice notice-green">
+        <div class="notice-icon">&#128203;</div>
+        <div class="notice-body">
+          <h4>Длительность зависит от стадии</h4>
+          <p>Stage 1 (Deep Research) — самая долгая: ~20–30 мин (13 агентов, много параллельной работы). Stage 2 — ~15–20 мин. Стадии 3–6 — ~5–10 мин каждая. Итого полный пайплайн: <strong>40–90 минут</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUICK REF -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Шпаргалка</div>
+    <h2>Все команды одним взглядом</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+        <div class="lang">Полная шпаргалка</div>
+      </div>
+      <div class="code-body"><pre><span class="cm"># ── УСТАНОВКА ──────────────────────────────────────────────</span>
+<span class="cmd">git clone https://github.com/andrewyu1985/ars-codex-orchestrator</span>
+<span class="cmd">cd ars-codex-orchestrator</span>
+<span class="cmd">.\install.ps1</span>           <span class="cm"># Windows</span>
+<span class="cmd">./install.sh</span>            <span class="cm"># Linux / macOS</span>
+
+<span class="cm"># ── ЗАПУСК ─────────────────────────────────────────────────</span>
+<span class="kw">python</span> ars.py <span class="st">"Тема"</span>                         <span class="cm"># полный пайплайн, с паузами</span>
+<span class="kw">python</span> ars.py <span class="st">"Тема"</span> <span class="fl">--auto</span>                  <span class="cm"># без пауз</span>
+<span class="kw">python</span> ars.py <span class="st">"Тема"</span> <span class="fl">--entry 2</span> <span class="fl">--auto</span>       <span class="cm"># с Stage 2 (пропустить исследование)</span>
+<span class="kw">python</span> ars.py <span class="st">"Тема"</span> <span class="fl">--entry 3</span> <span class="fl">--auto</span>       <span class="cm"># с Stage 3 (только рецензия)</span>
+<span class="kw">python</span> ars.py <span class="st">"Тема"</span> <span class="fl">--work-dir</span> ./my-paper   <span class="cm"># задать папку результатов</span>
+
+<span class="cm"># ── УПРАВЛЕНИЕ ─────────────────────────────────────────────</span>
+<span class="kw">python</span> ars.py <span class="fl">--resume</span> ./ars-run-папка/      <span class="cm"># возобновить прерванный</span>
+<span class="kw">python</span> ars.py <span class="fl">--status</span> ./ars-run-папка/      <span class="cm"># статус стадий</span>
+<span class="kw">python</span> ars.py <span class="fl">--quiet</span>  <span class="st">"Тема"</span> <span class="fl">--auto</span>         <span class="cm"># тихий режим</span>
+
+<span class="cm"># ── РЕЗУЛЬТАТ ──────────────────────────────────────────────</span>
+<span class="cm"># stage5/final_manuscript.md  — финальная статья (Markdown)</span>
+<span class="cm"># stage5/final_manuscript.tex — финальная статья (LaTeX)</span>
+<span class="cmd">pandoc stage5/final_manuscript.md -o paper.docx</span>   <span class="cm"># DOCX</span></pre></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>ARS Codex Orchestrator &nbsp;|&nbsp; <a href="https://github.com/andrewyu1985/ars-codex-orchestrator" target="_blank">GitHub</a> &nbsp;|&nbsp; Основан на <a href="https://github.com/Imbad0202/academic-research-skills-codex" target="_blank">academic-research-suite</a> by Imbad0202</p>
+  <p style="margin-top:8px; color:#a8a29e;">38 агентов &bull; 10 стадий &bull; Работает через Codex CLI</p>
+</footer>
+
+</body>
+</html>
